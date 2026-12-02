@@ -16,22 +16,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Import the uploaded source archive
-        if: ${{ hashFiles('nutri-space-source.zip') != '' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          stage=$(mktemp -d)
-          unzip -q nutri-space-source.zip -d "$stage"
-          cp -a "$stage"/{.gitattributes,.gitignore,README.md,index.html,package.json,package-lock.json,tsconfig.json,vite.config.mjs,public,scripts,src} .
-          git add .gitattributes .gitignore README.md index.html package.json package-lock.json tsconfig.json vite.config.mjs public scripts src
-          git rm -- nutri-space-source.zip
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import NUTRI SPACE project files'
-          git push origin HEAD:refs/heads/main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
